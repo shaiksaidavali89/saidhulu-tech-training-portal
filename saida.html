@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saidhulu Tech Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0a2540;--accent:#f5a623;--accent2:#00c9a7;
+  --light:#f8fafc;--text:#1e293b;--muted:#64748b;
+  --border:#e2e8f0;--white:#ffffff;
+  --gradient:linear-gradient(135deg,#0a2540,#1a3a6e);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--light);overflow-x:hidden;}
+
+/* TOPBAR */
+.topbar{background:var(--primary);color:#fff;font-size:12.5px;padding:6px 0;border-bottom:2px solid var(--accent);}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;}
+.topbar a{color:#aac;text-decoration:none;margin:0 5px;transition:color .2s;}
+.topbar a:hover{color:var(--accent);}
+
+/* NAV */
+nav{background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.09);position:sticky;top:0;z-index:1000;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:42px;height:42px;background:var(--gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:var(--accent);}
+.logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;color:var(--primary);line-height:1.1;}
+.logo-sub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+.nav-links{display:flex;list-style:none;align-items:center;gap:2px;}
+.nav-links > li > a{padding:20px 12px;font-size:13px;font-weight:700;color:var(--primary);text-decoration:none;text-transform:uppercase;letter-spacing:.4px;display:block;transition:color .2s;}
+.nav-links > li > a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:var(--primary) !important;border-radius:6px;padding:9px 16px !important;font-size:13px !important;}
+.nav-cta:hover{background:#e09510 !important;}
+
+/* HERO */
+.hero{background:var(--gradient);min-height:440px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.hero-inner{max-width:1200px;margin:0 auto;padding:60px 20px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;z-index:1;}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:50px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:14px;}
+.hero h1 span{color:var(--accent);}
+.hero p{color:#94b8d8;font-size:16px;line-height:1.7;margin-bottom:26px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:var(--primary);padding:12px 26px;border-radius:7px;font-weight:800;font-size:14px;text-decoration:none;transition:all .2s;display:inline-block;border:none;cursor:pointer;font-family:'Nunito',sans-serif;}
+.btn-primary:hover{background:#e09510;transform:translateY(-2px);}
+.btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff;padding:11px 24px;border-radius:7px;font-weight:700;font-size:14px;text-decoration:none;transition:all .2s;display:inline-block;cursor:pointer;font-family:'Nunito',sans-serif;background:transparent;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.stat-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;text-align:center;transition:transform .2s;}
+.stat-card:hover{transform:translateY(-4px);}
+.stat-num{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--accent);}
+.stat-label{font-size:12px;color:#94b8d8;font-weight:700;margin-top:2px;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--accent);padding:9px 0;overflow:hidden;}
+.marquee-track{display:inline-block;animation:marquee 30s linear infinite;white-space:nowrap;}
+.marquee-track span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--primary);margin:0 28px;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:60px 20px;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:44px;}
+.section-title h2{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.section-title h2 span{color:var(--accent);}
+.section-title p{color:var(--muted);font-size:15px;max-width:560px;margin:8px auto 0;}
+.divider{width:55px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;margin:10px auto 14px;}
+
+/* COURSES */
+.courses-bg{background:#f0f7ff;}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;}
+.course-card{background:#fff;border-radius:10px;padding:16px 12px;text-align:center;border:1px solid var(--border);transition:all .2s;cursor:pointer;}
+.course-card:hover{background:var(--primary);transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,37,64,.2);}
+.course-icon{font-size:26px;margin-bottom:7px;}
+.course-name{font-weight:700;font-size:13px;color:var(--text);}
+.course-card:hover .course-name{color:#fff;}
+.course-badge{display:inline-block;font-size:9px;background:#e8f4fd;color:var(--primary);border-radius:20px;padding:2px 7px;margin-top:5px;font-weight:800;}
+.course-card:hover .course-badge{background:var(--accent);color:var(--primary);}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.service-card{background:#fff;border-radius:14px;padding:28px 24px;border:1px solid var(--border);transition:all .25s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transition:transform .25s;}
+.service-card:hover{box-shadow:0 10px 36px rgba(0,0,0,.09);transform:translateY(-3px);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{font-size:28px;margin-bottom:14px;}
+.service-card h3{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.service-card p{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* PAYMENT */
+.payment-bg{background:var(--primary);}
+.payment-bg .section-title h2{color:#fff;}
+.payment-bg .section-title p{color:#94b8d8;}
+.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:32px;}
+.pay-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;transition:all .25s;cursor:pointer;}
+.pay-card:hover,.pay-card.selected{background:rgba(255,255,255,.13);transform:translateY(-3px);border-color:var(--accent);}
+.pay-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.pay-logo{width:48px;height:48px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.pay-title{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:#fff;}
+.pay-sub{font-size:11px;color:#94b8d8;}
+.pay-desc{font-size:13px;color:#a0b8ce;line-height:1.55;margin-bottom:12px;}
+.pay-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.pay-chip{font-size:10px;background:rgba(245,166,35,.15);color:var(--accent);border:1px solid rgba(245,166,35,.3);border-radius:20px;padding:2px 8px;font-weight:700;}
+
+/* ENROLLMENT / CHECKOUT */
+.checkout-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:30px;margin-top:20px;}
+.checkout-panel h3{font-family:'Rajdhani',sans-serif;font-size:26px;color:#fff;margin-bottom:22px;text-align:center;}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.cf-group{margin-bottom:0;}
+.cf-group.full{grid-column:1/-1;}
+.cf-label{font-size:12px;color:#94b8d8;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block;}
+.cf-input{width:100%;padding:11px 14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:#fff;font-family:'Nunito',sans-serif;font-size:14px;transition:border .2s;}
+.cf-input::placeholder{color:rgba(255,255,255,.35);}
+.cf-input:focus{outline:none;border-color:var(--accent);}
+.cf-select{width:100%;padding:11px 14px;background:rgba(10,37,64,.8);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:#fff;font-family:'Nunito',sans-serif;font-size:14px;}
+.cf-select option{background:#0a2540;}
+
+/* PAYMENT METHOD SELECTOR */
+.pay-method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;}
+.pay-method-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;color:#fff;font-size:11px;font-weight:700;}
+.pay-method-btn:hover,.pay-method-btn.active{background:rgba(245,166,35,.15);border-color:var(--accent);color:var(--accent);}
+.pay-method-btn .pm-icon{font-size:20px;display:block;margin-bottom:5px;}
+
+/* UPI FLOW */
+.upi-section{display:none;}
+.upi-section.show{display:block;}
+.upi-qr{background:#fff;border-radius:12px;padding:16px;text-align:center;max-width:180px;margin:10px auto;}
+.upi-qr-img{width:140px;height:140px;background:repeating-linear-gradient(0deg,#000 0,#000 3px,#fff 0,#fff 8px),repeating-linear-gradient(90deg,#000 0,#000 3px,#fff 0,#fff 8px);border-radius:4px;margin:0 auto 8px;}
+.upi-id{font-size:13px;font-weight:700;color:var(--primary);font-family:'Rajdhani',sans-serif;font-size:16px;}
+.upi-apps{display:flex;justify-content:center;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.upi-app{font-size:11px;color:var(--accent);font-weight:700;text-align:center;}
+.upi-app .ua-icon{font-size:24px;display:block;}
+
+/* STATUS BADGE */
+.status-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;}
+.status-success{background:rgba(0,201,167,.15);color:var(--accent2);border:1px solid rgba(0,201,167,.3);}
+.status-pending{background:rgba(245,166,35,.15);color:var(--accent);border:1px solid rgba(245,166,35,.3);}
+.status-error{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3);}
+
+/* PROGRESS */
+.progress-steps{display:flex;justify-content:center;gap:0;margin-bottom:28px;position:relative;}
+.progress-steps::before{content:'';position:absolute;top:16px;left:10%;width:80%;height:2px;background:rgba(255,255,255,.1);z-index:0;}
+.progress-line{position:absolute;top:16px;left:10%;height:2px;background:var(--accent);z-index:0;transition:width .5s;}
+.p-step{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1;min-width:80px;}
+.p-dot{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#94b8d8;transition:all .3s;}
+.p-dot.done{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+.p-dot.active{background:var(--accent);border-color:var(--accent);color:var(--primary);}
+.p-label{font-size:11px;color:#94b8d8;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+
+/* EMI SECTION */
+.emi-section{background:linear-gradient(135deg,#00c9a7,#0a8f77);}
+.emi-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.emi-text h2{font-family:'Rajdhani',sans-serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:12px;}
+.emi-text p{color:rgba(255,255,255,.85);font-size:15px;line-height:1.7;margin-bottom:18px;}
+.emi-list{list-style:none;}
+.emi-list li{color:#fff;font-size:14px;padding:5px 0;display:flex;align-items:center;gap:8px;}
+.emi-list li::before{content:'✓';background:rgba(255,255,255,.2);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+
+/* QUICK ENROLL BOX */
+.enroll-box{background:rgba(255,255,255,.12);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,.2);}
+.enroll-box h3{font-family:'Rajdhani',sans-serif;font-size:24px;color:#fff;margin-bottom:18px;}
+.enroll-box input,.enroll-box select{width:100%;padding:11px 14px;border-radius:8px;border:none;font-family:'Nunito',sans-serif;font-size:13px;background:rgba(255,255,255,.92);color:var(--text);margin-bottom:12px;}
+.btn-white{background:#fff;color:#0a8f77;border:none;padding:12px 26px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;width:100%;transition:all .2s;}
+.btn-white:hover{background:var(--accent);color:var(--primary);}
+
+/* AI CHAT */
+.ai-chat-fab{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;box-shadow:0 4px 18px rgba(245,166,35,.45);z-index:9999;transition:all .25s;}
+.ai-chat-fab:hover{transform:scale(1.1);}
+.ai-chat-window{position:fixed;bottom:96px;right:24px;width:360px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);z-index:9999;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border);}
+.ai-chat-window.open{display:flex;}
+.chat-header{background:var(--gradient);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;}
+.chat-header-info h4{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;}
+.chat-header-info p{font-size:11px;color:#94b8d8;}
+.chat-close{color:#94b8d8;font-size:20px;cursor:pointer;background:none;border:none;line-height:1;}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;max-height:320px;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55;}
+.msg.bot{background:#f0f7ff;color:var(--text);border-bottom-left-radius:4px;align-self:flex-start;}
+.msg.user{background:var(--primary);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+.msg.typing{background:#f0f7ff;color:var(--muted);}
+.chat-input-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--border);}
+.chat-text{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Nunito',sans-serif;font-size:13px;outline:none;}
+.chat-text:focus{border-color:var(--accent);}
+.chat-send{background:var(--accent);color:var(--primary);border:none;border-radius:8px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.chat-send:hover{background:#e09510;}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;}
+.quick-chip{background:#f0f7ff;color:var(--primary);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;}
+.quick-chip:hover{background:var(--accent);color:var(--primary);border-color:var(--accent);}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.testi-card{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--border);position:relative;transition:all .2s;}
+.testi-card:hover{box-shadow:0 8px 26px rgba(0,0,0,.08);}
+.testi-card::before{content:'"';font-size:70px;color:var(--accent);opacity:.12;position:absolute;top:8px;right:16px;font-family:Georgia,serif;line-height:1;}
+.testi-stars{color:var(--accent);font-size:15px;margin-bottom:8px;}
+.testi-text{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px;font-style:italic;}
+.testi-person{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;}
+.testi-name{font-weight:700;font-size:13px;color:var(--primary);}
+.testi-role{font-size:11px;color:var(--muted);}
+
+/* RECEIPT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;max-width:420px;width:92%;padding:0;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.3);}
+.modal-header{background:var(--gradient);padding:22px 24px;text-align:center;}
+.modal-header h3{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:#fff;}
+.modal-header p{font-size:13px;color:#94b8d8;margin-top:4px;}
+.modal-body{padding:24px;}
+.receipt-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border);font-size:14px;}
+.receipt-row:last-of-type{border:none;}
+.receipt-row .label{color:var(--muted);}
+.receipt-row .value{font-weight:700;color:var(--primary);}
+.receipt-total{background:#f0f7ff;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;}
+.receipt-total .t-label{font-size:15px;font-weight:700;color:var(--primary);}
+.receipt-total .t-amount{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--accent);}
+.modal-footer{padding:0 24px 24px;display:flex;gap:10px;}
+.modal-footer button{flex:1;padding:12px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;}
+.btn-close-modal{background:var(--light);color:var(--muted);border:1px solid var(--border);}
+.btn-confirm-pay{background:var(--accent);color:var(--primary);border:none;transition:all .2s;}
+.btn-confirm-pay:hover{background:#e09510;}
+
+/* SUCCESS */
+.success-anim{text-align:center;padding:24px 0;}
+.success-anim .tick{font-size:56px;}
+.success-anim h3{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--primary);margin:12px 0 6px;}
+.success-anim p{font-size:13px;color:var(--muted);}
+
+/* BLOG */
+.blog-bg{background:#f8fafc;}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.blog-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:all .2s;}
+.blog-card:hover{box-shadow:0 8px 26px rgba(0,0,0,.08);transform:translateY(-3px);}
+.blog-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:46px;}
+.blog-body{padding:20px;}
+.blog-tag{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.blog-body h3{font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px;line-height:1.4;}
+.blog-body p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+.read-more{color:var(--accent);font-weight:700;text-decoration:none;font-size:12px;}
+
+/* CONTACT */
+.contact-section{background:var(--gradient);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+.contact-info h2{font-family:'Rajdhani',sans-serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:14px;}
+.contact-info p{color:#94b8d8;font-size:14px;line-height:1.7;margin-bottom:20px;}
+.contact-items{list-style:none;}
+.contact-items li{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.contact-icon{font-size:18px;width:38px;height:38px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-detail strong{color:#fff;font-size:13px;display:block;}
+.contact-detail span{color:#94b8d8;font-size:12px;}
+
+/* FOOTER */
+footer{background:#050e1a;padding:44px 20px 18px;color:#94b8d8;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px;}
+.footer-brand p{font-size:13px;line-height:1.7;margin:12px 0 16px;}
+.footer-social{display:flex;gap:8px;}
+.footer-social a{width:34px;height:34px;background:rgba(255,255,255,.07);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#94b8d8;text-decoration:none;font-size:14px;font-weight:700;transition:all .2s;}
+.footer-social a:hover{background:var(--accent);color:var(--primary);}
+.footer-col h4{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:7px;}
+.footer-col ul li a{color:#94b8d8;text-decoration:none;font-size:13px;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--accent);}
+.footer-bar{border-top:1px solid rgba(255,255,255,.06);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;}
+.footer-bar a{color:var(--accent);text-decoration:none;}
+
+/* SCROLL TOP */
+#scrollTop{position:fixed;bottom:96px;right:28px;width:40px;height:40px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:all .25s;z-index:998;opacity:0;pointer-events:none;}
+#scrollTop.visible{opacity:1;pointer-events:all;}
+#scrollTop:hover{background:var(--accent);color:var(--primary);}
+
+/* LOADING SPINNER */
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:7px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* NOTIFY TOAST */
+.toast{position:fixed;top:80px;right:20px;background:var(--primary);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:700;z-index:99999;transform:translateY(-10px);opacity:0;transition:all .3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{border-left:4px solid var(--accent2);}
+.toast.error{border-left:4px solid #f87171;}
+
+@media(max-width:900px){.hero-inner,.emi-inner,.contact-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}.nav-links{display:none;}.hero h1{font-size:36px;}.pay-method-grid{grid-template-columns:repeat(2,1fr);}.checkout-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}.hero-stats{grid-template-columns:1fr 1fr;}.ai-chat-window{width:calc(100vw - 32px);right:16px;}}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>📞 +91-9876543210 &nbsp;|&nbsp; ✉️ info@saidhulutech.com &nbsp;|&nbsp; 📍 Guntur, Andhra Pradesh</div>
+    <div>Follow: <a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Telegram</a></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">ST</div>
+      <div><div class="logo-text">Saidhulu Tech Solutions</div><div class="logo-sub">Software Training Institute</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#services">Training</a></li>
+      <li><a href="#payment">Payment</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#payment" class="nav-cta">Enroll Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Welcome To<br><span>Saidhulu Tech</span><br>Solutions</h1>
+      <p>Andhra Pradesh's premier software training institute — classroom, online & corporate training with 100% placement assistance and real-time project experience.</p>
+      <div class="hero-btns">
+        <a href="#courses" class="btn-primary">Explore Courses</a>
+        <a href="#payment" class="btn-outline">Enroll & Pay</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num">15K+</div><div class="stat-label">Students Trained</div></div>
+      <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Expert Trainers</div></div>
+      <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label">Placement Rate</div></div>
+      <div class="stat-card"><div class="stat-num">120+</div><div class="stat-label">Courses Offered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>🎓 New Batch – Java Full Stack</span><span>💻 Python AI/ML – Weekend Open</span><span>☁️ AWS DevOps Certification</span><span>📊 Data Science – 100% Job Assistance</span><span>🚀 Corporate Training Available</span><span>🎓 New Batch – Java Full Stack</span><span>💻 Python AI/ML – Weekend Open</span><span>☁️ AWS DevOps Certification</span><span>📊 Data Science – 100% Job Assistance</span><span>🚀 Corporate Training Available</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Our <span>Training Services</span></h2>
+      <div class="divider"></div>
+      <p>From classroom to online, from students to corporates — industry-leading training for every learner.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🏫</div><h3>Classroom Training</h3><p>Expert instructors, hands-on labs, and interactive doubt sessions in Guntur. Best for focused learners.</p></div>
+      <div class="service-card"><div class="service-icon">💻</div><h3>Online Training</h3><p>Live virtual classes from anywhere. Sessions recorded for revision. Industry-certified trainers. 24/7 LMS access.</p></div>
+      <div class="service-card"><div class="service-icon">📅</div><h3>Weekend Training</h3><p>Ideal for working professionals. Learn cutting-edge tech on Saturdays & Sundays without losing weekdays.</p></div>
+      <div class="service-card"><div class="service-icon">🏢</div><h3>Corporate Training</h3><p>Customized programs delivered at your premises. Tailored to your team's needs and project requirements.</p></div>
+      <div class="service-card"><div class="service-icon">🔬</div><h3>Live Projects</h3><p>Work on real-world projects with industry mentors. Build a portfolio that gets you hired faster.</p></div>
+      <div class="service-card"><div class="service-icon">🎯</div><h3>Placement Assistance</h3><p>Dedicated placement cell, mock interviews, resume building, and direct company tie-ups for job placement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-bg" id="courses">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Featured <span>Software Courses</span></h2>
+      <div class="divider"></div>
+      <p>Click any course to get AI-powered details instantly.</p>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+      <div class="course-card" onclick="askCourse('Java Full Stack')"><div class="course-icon">☕</div><div class="course-name">Java Full Stack</div><div class="course-badge">HOT</div></div>
+      <div class="course-card" onclick="askCourse('Python Full Stack')"><div class="course-icon">🐍</div><div class="course-name">Python Full Stack</div><div class="course-badge">HOT</div></div>
+      <div class="course-card" onclick="askCourse('Data Science & AI')"><div class="course-icon">🤖</div><div class="course-name">Data Science & AI</div><div class="course-badge">NEW</div></div>
+      <div class="course-card" onclick="askCourse('AWS Cloud')"><div class="course-icon">☁️</div><div class="course-name">AWS Cloud</div><div class="course-badge">POPULAR</div></div>
+      <div class="course-card" onclick="askCourse('DevOps')"><div class="course-icon">⚙️</div><div class="course-name">DevOps</div><div class="course-badge">HOT</div></div>
+      <div class="course-card" onclick="askCourse('Azure Cloud')"><div class="course-icon">🔷</div><div class="course-name">Azure Cloud</div><div class="course-badge">NEW</div></div>
+      <div class="course-card" onclick="askCourse('React JS')"><div class="course-icon">🌐</div><div class="course-name">React JS</div><div class="course-badge">POPULAR</div></div>
+      <div class="course-card" onclick="askCourse('Node.js')"><div class="course-icon">🟢</div><div class="course-name">Node.js</div><div class="course-badge">HOT</div></div>
+      <div class="course-card" onclick="askCourse('Angular')"><div class="course-icon">🔴</div><div class="course-name">Angular</div><div class="course-badge">POPULAR</div></div>
+      <div class="course-card" onclick="askCourse('Selenium Testing')"><div class="course-icon">🧪</div><div class="course-name">Selenium Testing</div><div class="course-badge">IN DEMAND</div></div>
+      <div class="course-card" onclick="askCourse('Oracle SQL')"><div class="course-icon">🗄️</div><div class="course-name">Oracle / SQL</div><div class="course-badge">CLASSIC</div></div>
+      <div class="course-card" onclick="askCourse('Docker and Kubernetes')"><div class="course-icon">🐳</div><div class="course-name">Docker & Kubernetes</div><div class="course-badge">NEW</div></div>
+      <div class="course-card" onclick="askCourse('Tableau Power BI')"><div class="course-icon">📊</div><div class="course-name">Tableau / Power BI</div><div class="course-badge">HOT</div></div>
+      <div class="course-card" onclick="askCourse('C Language')"><div class="course-icon">🖥️</div><div class="course-name">C / C++</div><div class="course-badge">CLASSIC</div></div>
+      <div class="course-card" onclick="askCourse('C# .NET')"><div class="course-icon">🔷</div><div class="course-name">C# .NET</div><div class="course-badge">POPULAR</div></div>
+      <div class="course-card" onclick="askCourse('Blockchain')"><div class="course-icon">🔗</div><div class="course-name">Blockchain</div><div class="course-badge">EMERGING</div></div>
+      <div class="course-card" onclick="askCourse('RPA UiPath')"><div class="course-icon">🤖</div><div class="course-name">RPA / UiPath</div><div class="course-badge">TRENDING</div></div>
+      <div class="course-card" onclick="askCourse('Android Development')"><div class="course-icon">📱</div><div class="course-name">Android Dev</div><div class="course-badge">POPULAR</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT SECTION -->
+<section class="payment-bg" id="payment">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>💳 Payment <span>Methods</span></h2>
+      <div class="divider"></div>
+      <p>Flexible, secure payment options — pay your way, enroll instantly.</p>
+    </div>
+
+    <div class="payment-grid">
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">📲</div><div><div class="pay-title">UPI Payment</div><div class="pay-sub">Instant · Zero Charges</div></div></div><div class="pay-desc">Pay via any UPI app. Scan QR or use UPI ID. Works 24/7 with instant confirmation.</div><div class="pay-chips"><span class="pay-chip">GPay</span><span class="pay-chip">PhonePe</span><span class="pay-chip">Paytm</span><span class="pay-chip">BHIM</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">🏦</div><div><div class="pay-title">Net Banking</div><div class="pay-sub">All Major Banks</div></div></div><div class="pay-desc">Direct transfer from 50+ Indian banks via secured internet banking portal.</div><div class="pay-chips"><span class="pay-chip">SBI</span><span class="pay-chip">HDFC</span><span class="pay-chip">ICICI</span><span class="pay-chip">Axis</span><span class="pay-chip">Kotak</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">💳</div><div><div class="pay-title">Credit / Debit Card</div><div class="pay-sub">SSL 3D Secured</div></div></div><div class="pay-desc">Visa, Mastercard, RuPay, or Amex. All transactions SSL encrypted and 3D verified.</div><div class="pay-chips"><span class="pay-chip">Visa</span><span class="pay-chip">Mastercard</span><span class="pay-chip">RuPay</span><span class="pay-chip">Amex</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">📅</div><div><div class="pay-title">EMI (0% Interest)</div><div class="pay-sub">Flexible Plans</div></div></div><div class="pay-desc">No-cost EMI for 3, 6, 9, and 12 months on select credit cards and NBFCs.</div><div class="pay-chips"><span class="pay-chip">3 Months</span><span class="pay-chip">6 Months</span><span class="pay-chip">9 Months</span><span class="pay-chip">12 Months</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">🏛️</div><div><div class="pay-title">NEFT / RTGS / IMPS</div><div class="pay-sub">Direct Bank Transfer</div></div></div><div class="pay-desc">Transfer directly to our bank account. Share UTR for instant confirmation.</div><div class="pay-chips"><span class="pay-chip">NEFT</span><span class="pay-chip">RTGS</span><span class="pay-chip">IMPS</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">🌍</div><div><div class="pay-title">International</div><div class="pay-sub">NRI / Overseas</div></div></div><div class="pay-desc">Overseas students can pay via PayPal, Wise, or wire transfer in USD / GBP / AED.</div><div class="pay-chips"><span class="pay-chip">PayPal</span><span class="pay-chip">Wise</span><span class="pay-chip">USD</span><span class="pay-chip">GBP</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">👛</div><div><div class="pay-title">Digital Wallets</div><div class="pay-sub">Prepaid Wallets</div></div></div><div class="pay-desc">Use prepaid wallet balance for quick payments without entering card details each time.</div><div class="pay-chips"><span class="pay-chip">Paytm Wallet</span><span class="pay-chip">MobiKwik</span><span class="pay-chip">Freecharge</span></div></div>
+      <div class="pay-card"><div class="pay-header"><div class="pay-logo">💵</div><div><div class="pay-title">Cash / DD / Cheque</div><div class="pay-sub">Offline at Center</div></div></div><div class="pay-desc">Visit our Guntur center to pay cash, or submit DD/Cheque in favour of Saidhulu Tech Solutions.</div><div class="pay-chips"><span class="pay-chip">Cash</span><span class="pay-chip">DD</span><span class="pay-chip">Cheque</span></div></div>
+    </div>
+
+    <!-- ENROLLMENT CHECKOUT -->
+    <div class="checkout-panel" id="enrollForm">
+      <h3>✏️ Complete Enrollment</h3>
+
+      <!-- STEPS -->
+      <div class="progress-steps">
+        <div class="progress-line" id="progressLine" style="width:0%"></div>
+        <div class="p-step"><div class="p-dot active" id="dot1">1</div><div class="p-label">Details</div></div>
+        <div class="p-step"><div class="p-dot" id="dot2">2</div><div class="p-label">Course</div></div>
+        <div class="p-step"><div class="p-dot" id="dot3">3</div><div class="p-label">Payment</div></div>
+        <div class="p-step"><div class="p-dot" id="dot4">4</div><div class="p-label">Confirm</div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div class="checkout-grid">
+          <div class="cf-group"><label class="cf-label">Full Name *</label><input class="cf-input" id="fname" placeholder="Your full name" type="text"></div>
+          <div class="cf-group"><label class="cf-label">Mobile / WhatsApp *</label><input class="cf-input" id="fphone" placeholder="+91 XXXXX XXXXX" type="tel"></div>
+          <div class="cf-group"><label class="cf-label">Email Address *</label><input class="cf-input" id="femail" placeholder="your@email.com" type="email"></div>
+          <div class="cf-group"><label class="cf-label">City</label><input class="cf-input" id="fcity" placeholder="Guntur / Hyderabad..." type="text"></div>
+          <div class="cf-group"><label class="cf-label">Qualification</label>
+            <select class="cf-select" id="fqual">
+              <option value="">Select</option>
+              <option>10th / Intermediate</option>
+              <option>B.Tech / B.E</option>
+              <option>MCA / M.Tech</option>
+              <option>Working Professional</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="cf-group"><label class="cf-label">Training Mode</label>
+            <select class="cf-select" id="fmode">
+              <option value="">Select</option>
+              <option>Classroom (Guntur)</option>
+              <option>Online Live</option>
+              <option>Weekend Batch</option>
+              <option>Corporate</option>
+            </select>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:22px;">
+          <button class="btn-primary" onclick="goStep(2)">Next: Choose Course →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" style="display:none;">
+        <div class="checkout-grid">
+          <div class="cf-group"><label class="cf-label">Select Course *</label>
+            <select class="cf-select" id="fcourse" onchange="updateFee()">
+              <option value="">Select Course</option>
+              <option value="Java Full Stack|18000">Java Full Stack</option>
+              <option value="Python Full Stack|16000">Python Full Stack</option>
+              <option value="Data Science & AI|22000">Data Science & AI</option>
+              <option value="AWS Cloud|14000">AWS Cloud</option>
+              <option value="DevOps|15000">DevOps</option>
+              <option value="React JS|12000">React JS</option>
+              <option value="Angular|12000">Angular</option>
+              <option value="Node.js|11000">Node.js</option>
+              <option value="Selenium Testing|10000">Selenium Testing</option>
+              <option value="Docker & Kubernetes|13000">Docker & Kubernetes</option>
+              <option value="C# .NET|11000">C# .NET</option>
+              <option value="Blockchain|20000">Blockchain</option>
+              <option value="RPA / UiPath|14000">RPA / UiPath</option>
+              <option value="Oracle / SQL|9000">Oracle / SQL</option>
+              <option value="Android Development|13000">Android Development</option>
+            </select>
+          </div>
+          <div class="cf-group"><label class="cf-label">Batch Timing</label>
+            <select class="cf-select" id="fbatch">
+              <option>Morning (7 AM – 10 AM)</option>
+              <option>Afternoon (11 AM – 2 PM)</option>
+              <option>Evening (6 PM – 9 PM)</option>
+              <option>Weekend (Sat & Sun)</option>
+            </select>
+          </div>
+          <div class="cf-group full"><label class="cf-label">Coupon / Referral Code</label>
+            <div style="display:flex;gap:10px;">
+              <input class="cf-input" id="fcoupon" placeholder="Enter coupon code (e.g. EARLY20)" style="flex:1">
+              <button class="btn-primary" onclick="applyCoupon()" style="padding:11px 18px;font-size:13px;">Apply</button>
+            </div>
+          </div>
+        </div>
+        <div id="feeDisplay" style="background:rgba(255,255,255,.05);border-radius:10px;padding:16px;margin-top:18px;display:none;">
+          <div style="display:flex;justify-content:space-between;color:#94b8d8;font-size:13px;margin-bottom:6px;"><span>Course Fee</span><span id="origFee">₹0</span></div>
+          <div id="discountRow" style="display:none;justify-content:space-between;color:var(--accent2);font-size:13px;margin-bottom:6px;"><span>Discount (20%)</span><span id="discAmt">-₹0</span></div>
+          <div style="display:flex;justify-content:space-between;color:#fff;font-size:17px;font-weight:800;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;"><span>Total Payable</span><span id="totalFee" style="color:var(--accent);">₹0</span></div>
+        </div>
+        <div style="text-align:center;margin-top:22px;display:flex;justify-content:center;gap:12px;">
+          <button class="btn-outline" onclick="goStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Next: Payment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" style="display:none;">
+        <p style="color:#94b8d8;font-size:14px;text-align:center;margin-bottom:18px;">Select your preferred payment method</p>
+        <div class="pay-method-grid">
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'UPI')"><span class="pm-icon">📲</span>UPI</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'Card')"><span class="pm-icon">💳</span>Card</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'NetBanking')"><span class="pm-icon">🏦</span>Net Banking</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'EMI')"><span class="pm-icon">📅</span>EMI</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'NEFT')"><span class="pm-icon">🏛️</span>NEFT/RTGS</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'Wallet')"><span class="pm-icon">👛</span>Wallet</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'International')"><span class="pm-icon">🌍</span>International</div>
+          <div class="pay-method-btn" onclick="selectPayMethod(this,'Cash')"><span class="pm-icon">💵</span>Cash</div>
+        </div>
+
+        <!-- UPI -->
+        <div class="upi-section" id="pm-UPI">
+          <div class="upi-qr">
+            <div style="font-size:9px;color:#999;margin-bottom:6px;">Scan to Pay</div>
+            <div style="width:120px;height:120px;margin:0 auto 8px;background:#000;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;padding:8px;border-radius:4px;" id="qrGrid"></div>
+            <div class="upi-id">saidhulutech@upi</div>
+          </div>
+          <p style="color:#94b8d8;font-size:13px;text-align:center;margin-top:10px;">Or pay using:</p>
+          <div class="upi-apps">
+            <div class="upi-app"><span class="ua-icon">🟢</span>GPay</div>
+            <div class="upi-app"><span class="ua-icon">🟣</span>PhonePe</div>
+            <div class="upi-app"><span class="ua-icon">🔵</span>Paytm</div>
+            <div class="upi-app"><span class="ua-icon">🟡</span>BHIM</div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="upi-section" id="pm-Card">
+          <div class="checkout-grid" style="margin-top:14px;">
+            <div class="cf-group full"><label class="cf-label">Card Number</label><input class="cf-input" id="cardno" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+            <div class="cf-group"><label class="cf-label">Expiry (MM/YY)</label><input class="cf-input" id="cardexp" placeholder="MM/YY" maxlength="5" oninput="formatExp(this)"></div>
+            <div class="cf-group"><label class="cf-label">CVV</label><input class="cf-input" id="cardcvv" placeholder="•••" maxlength="3" type="password"></div>
+            <div class="cf-group full"><label class="cf-label">Name on Card</label><input class="cf-input" id="cardname" placeholder="As on card"></div>
+          </div>
+        </div>
+
+        <!-- NET BANKING -->
+        <div class="upi-section" id="pm-NetBanking" style="margin-top:14px;">
+          <label class="cf-label">Select Bank</label>
+          <select class="cf-select" id="banksel" style="margin-top:6px;">
+            <option>Select your bank</option>
+            <option>State Bank of India (SBI)</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Kotak Mahindra Bank</option>
+            <option>Punjab National Bank</option>
+            <option>Bank of Baroda</option>
+            <option>Canara Bank</option>
+            <option>Union Bank</option>
+          </select>
+          <p style="color:#94b8d8;font-size:12px;margin-top:10px;">You'll be redirected to your bank's secure portal to complete the payment.</p>
+        </div>
+
+        <!-- EMI -->
+        <div class="upi-section" id="pm-EMI" style="margin-top:14px;">
+          <div class="checkout-grid">
+            <div class="cf-group"><label class="cf-label">EMI Tenure</label>
+              <select class="cf-select" id="emiTenure" onchange="calcEMI()">
+                <option value="3">3 Months (0% Interest)</option>
+                <option value="6">6 Months (0% Interest)</option>
+                <option value="9">9 Months (0% Interest)</option>
+                <option value="12">12 Months (0% Interest)</option>
+              </select>
+            </div>
+            <div class="cf-group"><label class="cf-label">Monthly EMI</label>
+              <input class="cf-input" id="emiAmount" readonly style="font-weight:800;font-size:16px;color:var(--accent);">
+            </div>
+            <div class="cf-group"><label class="cf-label">Card Number for EMI</label><input class="cf-input" placeholder="Credit card number"></div>
+            <div class="cf-group"><label class="cf-label">Issuing Bank</label>
+              <select class="cf-select"><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Bank</option><option>SBI Card</option></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEFT -->
+        <div class="upi-section" id="pm-NEFT" style="margin-top:14px;">
+          <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:18px;">
+            <p style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Bank Details for Transfer:</p>
+            <div style="display:grid;gap:8px;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;color:#94b8d8;"><span>Account Name</span><span style="color:#fff;font-weight:700;">Saidhulu Tech Solutions</span></div>
+              <div style="display:flex;justify-content:space-between;color:#94b8d8;"><span>Account No.</span><span style="color:#fff;font-weight:700;">123456789012</span></div>
+              <div style="display:flex;justify-content:space-between;color:#94b8d8;"><span>IFSC Code</span><span style="color:#fff;font-weight:700;">SBIN0001234</span></div>
+              <div style="display:flex;justify-content:space-between;color:#94b8d8;"><span>Bank</span><span style="color:#fff;font-weight:700;">State Bank of India, Brodipet</span></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;"><label class="cf-label">UTR / Reference Number (after transfer)</label><input class="cf-input" placeholder="Enter UTR number to confirm"></div>
+        </div>
+
+        <!-- WALLET -->
+        <div class="upi-section" id="pm-Wallet" style="margin-top:14px;">
+          <div class="pay-method-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="pay-method-btn" onclick="this.classList.toggle('active')"><span class="pm-icon">💙</span>Paytm</div>
+            <div class="pay-method-btn" onclick="this.classList.toggle('active')"><span class="pm-icon">💜</span>MobiKwik</div>
+            <div class="pay-method-btn" onclick="this.classList.toggle('active')"><span class="pm-icon">🟠</span>Freecharge</div>
+          </div>
+          <div style="margin-top:12px;"><label class="cf-label">Registered Mobile Number</label><input class="cf-input" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+
+        <!-- INTERNATIONAL -->
+        <div class="upi-section" id="pm-International" style="margin-top:14px;">
+          <div class="pay-method-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="pay-method-btn" onclick="this.classList.toggle('active')"><span class="pm-icon">🅿️</span>PayPal</div>
+            <div class="pay-method-btn" onclick="this.classList.toggle('active')"><span class="pm-icon">💸</span>Wise</div>
+          </div>
+          <p style="color:#94b8d8;font-size:12px;margin-top:10px;text-align:center;">PayPal ID: saidhulutech@paypal.com | You'll receive a payment request after enrollment submission.</p>
+        </div>
+
+        <!-- CASH -->
+        <div class="upi-section" id="pm-Cash" style="margin-top:14px;">
+          <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:18px;text-align:center;">
+            <div style="font-size:40px;margin-bottom:12px;">🏢</div>
+            <p style="color:#fff;font-weight:700;font-size:15px;">Visit Our Center</p>
+            <p style="color:#94b8d8;font-size:13px;margin-top:8px;">3rd Floor, Srinivasa Plaza, Brodipet, Guntur – 522002<br>Mon–Sat: 8AM–8PM | Sun: 9AM–2PM</p>
+            <div style="margin-top:14px;"><label class="cf-label">Preferred Visit Date</label><input class="cf-input" type="date" style="max-width:220px;margin:8px auto 0;display:block;"></div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:24px;display:flex;justify-content:center;gap:12px;">
+          <button class="btn-outline" onclick="goStep(2)">← Back</button>
+          <button class="btn-primary" id="payBtn" onclick="processPayment()">Pay Now & Confirm Enrollment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 SUCCESS -->
+      <div id="step4" style="display:none;">
+        <div class="success-anim">
+          <div class="tick">✅</div>
+          <h3>Enrollment Confirmed!</h3>
+          <p id="successMsg">Your enrollment has been received successfully.</p>
+          <div style="margin-top:18px;background:rgba(255,255,255,.05);border-radius:10px;padding:18px;max-width:380px;margin:18px auto 0;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;color:#94b8d8;margin-bottom:8px;"><span>Student Name</span><span id="confName" style="color:#fff;font-weight:700;"></span></div>
+            <div style="display:flex;justify-content:space-between;color:#94b8d8;margin-bottom:8px;"><span>Course</span><span id="confCourse" style="color:#fff;font-weight:700;"></span></div>
+            <div style="display:flex;justify-content:space-between;color:#94b8d8;margin-bottom:8px;"><span>Amount Paid</span><span id="confAmt" style="color:var(--accent);font-weight:800;font-family:'Rajdhani',sans-serif;font-size:18px;"></span></div>
+            <div style="display:flex;justify-content:space-between;color:#94b8d8;"><span>Enrollment ID</span><span id="confId" style="color:var(--accent2);font-weight:700;"></span></div>
+          </div>
+          <p style="color:#94b8d8;font-size:12px;margin-top:16px;">Our team will contact you within 24 hours with batch details and login credentials.</p>
+          <button class="btn-primary" onclick="resetForm()" style="margin-top:18px;">Enroll Another Student</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMI SECTION -->
+<section class="emi-section">
+  <div class="emi-inner section-inner">
+    <div class="emi-text">
+      <h2>No-Cost EMI & Scholarship Programs</h2>
+      <p>We believe financial constraints should never stop you from learning. Zero-interest EMI plans and need-based scholarships available.</p>
+      <ul class="emi-list">
+        <li>0% interest EMI up to 12 months</li>
+        <li>Up to 50% scholarship for meritorious students</li>
+        <li>Special discounts for group/referral enrollments</li>
+        <li>Flexible payment for working professionals</li>
+        <li>Education loan assistance with partner banks</li>
+      </ul>
+    </div>
+    <div class="enroll-box">
+      <h3>Quick Callback Request</h3>
+      <input type="text" id="qName" placeholder="Your Full Name">
+      <input type="tel" id="qPhone" placeholder="Mobile Number">
+      <select id="qCourse">
+        <option>Select Course of Interest</option>
+        <option>Java Full Stack</option>
+        <option>Python Full Stack</option>
+        <option>Data Science & AI</option>
+        <option>AWS Cloud</option>
+        <option>DevOps</option>
+        <option>Other</option>
+      </select>
+      <button class="btn-white" onclick="submitCallback()">Request Callback →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Student <span>Success Stories</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">The Java Full Stack course was a game-changer. Real-time projects and supportive trainers helped me land a job at Wipro within 2 months of completion.</div>
+        <div class="testi-person"><div class="testi-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">RK</div><div><div class="testi-name">Ravi Kumar</div><div class="testi-role">Java Developer @ Wipro, Hyderabad</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">I joined the weekend batch for Python & Data Science while working. The EMI option made it affordable. Got placed at TCS Digital within 3 months!</div>
+        <div class="testi-person"><div class="testi-avatar" style="background:linear-gradient(135deg,#f5a623,#d4860c)">PL</div><div><div class="testi-name">Priya Lakshmi</div><div class="testi-role">Data Analyst @ TCS, Bangalore</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">Excellent AWS and DevOps training. Hands-on labs with real AWS accounts were the highlight. UPI payment was instant and enrollment super smooth.</div>
+        <div class="testi-person"><div class="testi-avatar" style="background:linear-gradient(135deg,#00c9a7,#007a65)">SM</div><div><div class="testi-name">Suresh Mohan</div><div class="testi-role">DevOps Engineer @ Infosys, Pune</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-bg">
+  <div class="section-inner">
+    <div class="section-title"><h2>Latest from Our <span>Blog</span></h2><div class="divider"></div></div>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-thumb" style="background:linear-gradient(135deg,#e8f4fd,#bdd7f0)">☕</div><div class="blog-body"><div class="blog-tag">Java</div><h3>Top Java Full Stack Skills for 2026</h3><p>The tech landscape is evolving rapidly. Here's what skills you need to stand out...</p><div>May 10, 2026 &nbsp;·&nbsp; <a class="read-more" href="#">Read More →</a></div></div></div>
+      <div class="blog-card"><div class="blog-thumb" style="background:linear-gradient(135deg,#fef9e7,#f9d893)">🤖</div><div class="blog-body"><div class="blog-tag">AI / ML</div><h3>How to Start a Career in Data Science</h3><p>Data Science is one of the hottest fields. We break down how to get started...</p><div>May 5, 2026 &nbsp;·&nbsp; <a class="read-more" href="#">Read More →</a></div></div></div>
+      <div class="blog-card"><div class="blog-thumb" style="background:linear-gradient(135deg,#e8fdf4,#a8ecce)">☁️</div><div class="blog-body"><div class="blog-tag">Cloud</div><h3>AWS vs Azure 2026 — Which to Learn First?</h3><p>Both are in massive demand. We compare salaries, job openings, and learning curves...</p><div>Apr 28, 2026 &nbsp;·&nbsp; <a class="read-more" href="#">Read More →</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Ready to take the next step? Our counsellors are available 6 days a week to guide you.</p>
+        <ul class="contact-items">
+          <li><div class="contact-icon">📍</div><div class="contact-detail"><strong>Main Campus – Guntur</strong><span>3rd Floor, Srinivasa Plaza, Brodipet, Guntur – 522002</span></div></li>
+          <li><div class="contact-icon">📞</div><div class="contact-detail"><strong>Phone / WhatsApp</strong><span>+91-9876543210 | +91-9123456789</span></div></li>
+          <li><div class="contact-icon">✉️</div><div class="contact-detail"><strong>Email</strong><span>info@saidhulutech.com</span></div></li>
+          <li><div class="contact-icon">🕗</div><div class="contact-detail"><strong>Working Hours</strong><span>Mon–Sat: 8 AM–8 PM | Sun: 9 AM–2 PM</span></div></li>
+        </ul>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:30px;">
+        <h3 style="font-family:'Rajdhani',sans-serif;font-size:24px;color:#fff;margin-bottom:20px;">Send Us a Message</h3>
+        <div style="margin-bottom:12px;"><input class="cf-input" id="cName" placeholder="Your Full Name"></div>
+        <div style="margin-bottom:12px;"><input class="cf-input" id="cEmail" placeholder="Email Address" type="email"></div>
+        <div style="margin-bottom:12px;"><input class="cf-input" id="cPhone" placeholder="Mobile Number" type="tel"></div>
+        <div style="margin-bottom:12px;"><textarea class="cf-input" id="cMsg" placeholder="Your message or query..." style="height:80px;resize:vertical;"></textarea></div>
+        <button class="btn-primary" onclick="submitContact()" style="width:100%;border:none;cursor:pointer;font-family:'Nunito',sans-serif;" id="contactBtn">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:38px;height:38px;background:var(--gradient);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:var(--accent);">ST</div><div style="font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:#fff;">Saidhulu Tech Solutions</div></div>
+        <p style="font-size:13px;line-height:1.7;margin:12px 0 16px;">Andhra Pradesh's trusted software training institute with 100% placement support since 2015.</p>
+        <div class="footer-social"><a href="#">f</a><a href="#">in</a><a href="#">yt</a><a href="#">tg</a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#">Home</a></li><li><a href="#">All Courses</a></li><li><a href="#">Online Training</a></li><li><a href="#">Placements</a></li><li><a href="#">About Us</a></li></ul></div>
+      <div class="footer-col"><h4>Top Courses</h4><ul><li><a href="#">Java Full Stack</a></li><li><a href="#">Python Full Stack</a></li><li><a href="#">Data Science</a></li><li><a href="#">AWS / Azure</a></li><li><a href="#">DevOps</a></li></ul></div>
+      <div class="footer-col"><h4>Payment Options</h4><ul><li><a href="#">UPI / QR Code</a></li><li><a href="#">Credit / Debit Card</a></li><li><a href="#">EMI (0% Interest)</a></li><li><a href="#">Net Banking</a></li><li><a href="#">Cash at Center</a></li></ul></div>
+    </div>
+    <div class="footer-bar"><span>© 2026 Saidhulu Tech Solutions. All Rights Reserved.</span><span><a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">Refund Policy</a></span></div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</div>
+
+<!-- AI CHAT FAB -->
+<div class="ai-chat-fab" onclick="toggleChat()" title="AI Course Advisor">🤖</div>
+<div class="ai-chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-info"><h4>AI Course Advisor</h4><p>🟢 Online • Powered by Claude AI</p></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Hi! I'm your AI advisor at <strong>Saidhulu Tech Solutions</strong>. How can I help you today? 😊</div>
+  </div>
+  <div class="quick-chips" id="quickChips">
+    <span class="quick-chip" onclick="sendQuick('Which course is best for freshers?')">Best for freshers</span>
+    <span class="quick-chip" onclick="sendQuick('What are the fees?')">Course fees</span>
+    <span class="quick-chip" onclick="sendQuick('How does placement work?')">Placement help</span>
+    <span class="quick-chip" onclick="sendQuick('Is there EMI available?')">EMI options</span>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-text" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+// ── GLOBALS ──
+let chatHistory = [];
+let currentStep = 1;
+let selectedPayMethod = '';
+let baseFee = 0;
+let totalFee = 0;
+let couponApplied = false;
+
+// ── TOAST ──
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+// ── SCROLL TOP ──
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', scrollY > 300);
+});
+
+// ── QR PATTERN ──
+(function buildQR() {
+  const g = document.getElementById('qrGrid');
+  if(!g) return;
+  g.style.cssText = 'width:120px;height:120px;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#fff;padding:6px;border-radius:4px;';
+  for(let i=0;i<100;i++){
+    const c = document.createElement('div');
+    const isCorner = (i<9 && (i%10<3)) || (i>90 && (i%10>6)) || (Math.floor(i/10)<3 && i%10>6);
+    c.style.cssText = 'border-radius:1px;background:' + (isCorner||Math.random()>.45 ? '#000' : '#fff');
+    g.appendChild(c);
+  }
+})();
+
+// ── STEP NAVIGATION ──
+function goStep(n) {
+  if(n===2) {
+    if(!document.getElementById('fname').value.trim()) { showToast('Please enter your name','error'); return; }
+    if(!document.getElementById('fphone').value.trim()) { showToast('Please enter your mobile number','error'); return; }
+    if(!document.getElementById('femail').value.trim()) { showToast('Please enter your email','error'); return; }
+  }
+  if(n===3) {
+    if(!document.getElementById('fcourse').value) { showToast('Please select a course','error'); return; }
+  }
+  currentStep = n;
+  for(let i=1;i<=4;i++) {
+    document.getElementById('step'+i).style.display = i===n ? 'block' : 'none';
+    const dot = document.getElementById('dot'+i);
+    dot.className = 'p-dot' + (i<n?' done':i===n?' active':'');
+  }
+  const lines = [0,0,33,66,100];
+  document.getElementById('progressLine').style.width = lines[n] + '%';
+  if(n===3) calcEMI();
+}
+
+// ── COURSE FEE ──
+function updateFee() {
+  const sel = document.getElementById('fcourse').value;
+  const fd = document.getElementById('feeDisplay');
+  if(!sel) { fd.style.display='none'; return; }
+  const parts = sel.split('|');
+  baseFee = parseInt(parts[1]);
+  totalFee = baseFee;
+  couponApplied = false;
+  document.getElementById('discountRow').style.display = 'none';
+  document.getElementById('origFee').textContent = '₹' + baseFee.toLocaleString('en-IN');
+  document.getElementById('totalFee').textContent = '₹' + baseFee.toLocaleString('en-IN');
+  fd.style.display = 'block';
+  calcEMI();
+}
+
+// ── COUPON ──
+function applyCoupon() {
+  const code = document.getElementById('fcoupon').value.trim().toUpperCase();
+  if(!baseFee) { showToast('Please select a course first','error'); return; }
+  if(couponApplied) { showToast('Coupon already applied!','error'); return; }
+  const valid = {'EARLY20':20,'SAIDHULU10':10,'WELCOME15':15,'TECH25':25};
+  if(valid[code]) {
+    const disc = Math.round(baseFee * valid[code] / 100);
+    totalFee = baseFee - disc;
+    couponApplied = true;
+    document.getElementById('discountRow').style.display = 'flex';
+    document.getElementById('discountRow').querySelector('span').textContent = 'Discount (' + valid[code] + '%)';
+    document.getElementById('discAmt').textContent = '-₹' + disc.toLocaleString('en-IN');
+    document.getElementById('totalFee').textContent = '₹' + totalFee.toLocaleString('en-IN');
+    showToast('✅ Coupon applied! You save ₹' + disc.toLocaleString('en-IN'));
+    calcEMI();
+  } else {
+    showToast('Invalid coupon code','error');
+  }
+}
+
+// ── EMI CALC ──
+function calcEMI() {
+  const t = document.getElementById('emiTenure');
+  const a = document.getElementById('emiAmount');
+  if(!t||!a) return;
+  const months = parseInt(t.value)||3;
+  const fee = totalFee||baseFee||10000;
+  a.value = '₹' + Math.ceil(fee/months).toLocaleString('en-IN') + '/mo';
+}
+
+// ── PAYMENT METHOD ──
+function selectPayMethod(el, method) {
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  selectedPayMethod = method;
+  document.querySelectorAll('.upi-section').forEach(s=>s.classList.remove('show'));
+  const pm = document.getElementById('pm-'+method);
+  if(pm) pm.classList.add('show');
+}
+
+// ── CARD FORMAT ──
+function formatCard(el) {
+  el.value = el.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim().slice(0,19);
+}
+function formatExp(el) {
+  el.value = el.value.replace(/\D/g,'').replace(/(\d{2})(\d)/,'$1/$2').slice(0,5);
+}
+
+// ── PROCESS PAYMENT ──
+async function processPayment() {
+  if(!selectedPayMethod) { showToast('Please select a payment method','error'); return; }
+  const courseVal = document.getElementById('fcourse').value;
+  if(!courseVal) { showToast('Please go back and select a course','error'); return; }
+  const btn = document.getElementById('payBtn');
+  btn.innerHTML = '<span class="spinner"></span> Processing...';
+  btn.disabled = true;
+
+  await new Promise(r=>setTimeout(r,2200));
+
+  const name = document.getElementById('fname').value;
+  const course = courseVal.split('|')[0];
+  const amount = totalFee || baseFee;
+  const enrollId = 'STS' + Date.now().toString().slice(-6);
+
+  document.getElementById('confName').textContent = name;
+  document.getElementById('confCourse').textContent = course;
+  document.getElementById('confAmt').textContent = '₹' + amount.toLocaleString('en-IN');
+  document.getElementById('confId').textContent = enrollId;
+  document.getElementById('successMsg').textContent = `Payment via ${selectedPayMethod} confirmed. Enrollment ID: ${enrollId}`;
+
+  goStep(4);
+  showToast('🎉 Enrollment successful! Welcome to Saidhulu Tech!');
+
+  btn.innerHTML = 'Pay Now & Confirm Enrollment →';
+  btn.disabled = false;
+}
+
+// ── RESET FORM ──
+function resetForm() {
+  document.querySelectorAll('.cf-input').forEach(i=>i.value='');
+  document.querySelectorAll('.cf-select').forEach(s=>s.selectedIndex=0);
+  document.getElementById('feeDisplay').style.display='none';
+  document.querySelectorAll('.upi-section').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('active'));
+  selectedPayMethod=''; baseFee=0; totalFee=0; couponApplied=false;
+  goStep(1);
+}
+
+// ── CALLBACK ──
+function submitCallback() {
+  const n = document.getElementById('qName').value.trim();
+  const p = document.getElementById('qPhone').value.trim();
+  if(!n||!p) { showToast('Please enter name and phone number','error'); return; }
+  showToast('✅ Callback request submitted! We\'ll call you within 30 minutes.');
+  document.getElementById('qName').value='';
+  document.getElementById('qPhone').value='';
+}
+
+// ── CONTACT FORM ──
+async function submitContact() {
+  const n = document.getElementById('cName').value.trim();
+  const e = document.getElementById('cEmail').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  if(!n||!e||!m) { showToast('Please fill all fields','error'); return; }
+  const btn = document.getElementById('contactBtn');
+  btn.innerHTML = '<span class="spinner"></span> Sending...';
+  btn.disabled = true;
+  await new Promise(r=>setTimeout(r,1500));
+  showToast('✅ Message sent! We\'ll respond within 24 hours.');
+  ['cName','cEmail','cPhone','cMsg'].forEach(id=>document.getElementById(id).value='');
+  btn.innerHTML = 'Send Message →';
+  btn.disabled = false;
+}
+
+// ── COURSE CLICK → OPEN CHAT ──
+function askCourse(name) {
+  document.getElementById('chatWindow').classList.add('open');
+  sendQuick('Tell me about the ' + name + ' course at Saidhulu Tech Solutions. Include duration, fee, syllabus highlights, and career opportunities.');
+}
+
+// ── AI CHAT ──
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+function sendQuick(msg) {
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatInput').value = msg;
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+
+  appendMsg(msg, 'user');
+  document.getElementById('quickChips').style.display = 'none';
+
+  chatHistory.push({ role: 'user', content: msg });
+
+  const typingEl = appendMsg('Typing...', 'typing');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are a helpful and friendly AI course advisor for Saidhulu Tech Solutions, a leading software training institute in Guntur, Andhra Pradesh. 
+
+The institute offers: Java Full Stack, Python Full Stack, Data Science & AI, AWS Cloud, DevOps, React JS, Angular, Node.js, Selenium Testing, Docker & Kubernetes, C# .NET, Blockchain, RPA/UiPath, Oracle/SQL, Android Development.
+
+Course fees range from ₹9,000 to ₹22,000. EMI options available (0% interest, 3-12 months). Placement assistance provided with 98% placement rate. Training modes: Classroom (Guntur), Online Live, Weekend Batch, Corporate.
+
+Contact: +91-9876543210 | info@saidhulutech.com | Brodipet, Guntur.
+
+Be concise, enthusiastic, and helpful. Use simple formatting. Mention payment options and EMI when relevant. Always encourage enrollment.`,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Sorry, I could not respond. Please call +91-9876543210.';
+    typingEl.remove();
+    chatHistory.push({ role: 'assistant', content: reply });
+    appendMsg(reply, 'bot');
+  } catch(err) {
+    typingEl.remove();
+    appendMsg('Unable to connect. Please call us at +91-9876543210 for assistance.', 'bot');
+  }
+}
+
+function appendMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const el = document.createElement('div');
+  el.className = 'msg ' + type;
+  el.innerHTML = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+  return el;
+}
+</script>
+</body>
+</html>
